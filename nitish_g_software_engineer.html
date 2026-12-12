@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitish G — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #f4f8fb;
+      --fg: #3b4b5c;
+      --fg-deep: #0f2537;
+      --fg-deeper: #041320;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --border: rgba(14, 165, 233, 0.22);
+      --panel-bg: rgba(244, 248, 251, 0.72);
+    }
+
+    html.dark {
+      --bg: #020814;
+      --fg: #9eb7cf;
+      --fg-deep: #d6ecff;
+      --fg-deeper: #f2f9ff;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.11);
+      --border: rgba(34, 211, 238, 0.22);
+      --panel-bg: rgba(3, 12, 26, 0.62);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle HUD ambient vignette */
+    .hud-vignette {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.09) 0%, rgba(2, 8, 20, 0) 58%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%);
+    }
+
+    html:not(.dark) .hud-vignette {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(2, 132, 199, 0.08) 0%, rgba(244, 248, 251, 0) 60%),
+        radial-gradient(circle at 85% 18%, rgba(14, 165, 233, 0.06) 0%, transparent 45%);
+    }
+
+    .prose-link {
+      color: var(--fg-deep);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.4);
+      transition: border-color 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .prose-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.08rem 0.48rem;
+      border-radius: 0.35rem;
+      font-size: 0.87em;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--fg-deep);
+      vertical-align: baseline;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tech-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .nav-link {
+      color: var(--fg);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .watermark-title {
+      font-size: clamp(3.2rem, 9vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.4px rgba(2, 132, 199, 0.18);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    html.dark .watermark-title {
+      -webkit-text-stroke: 1.4px rgba(34, 211, 238, 0.16);
+    }
+
+    .hud-glass {
+      background: var(--panel-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+    }
+
+    .hud-corner {
+      position: relative;
+    }
+
+    .hud-corner::before,
+    .hud-corner::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.65;
+    }
+
+    .hud-corner::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+      border-top-left-radius: 6px;
+    }
+
+    .hud-corner::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+      border-bottom-right-radius: 6px;
+    }
+
+    .slide-enter {
+      animation: slideFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-400/25">
+
+  <!-- Iron Man / J.A.R.V.I.S. Holographic HUD Background Canvas -->
+  <canvas id="jarvisCanvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
+  <div class="fixed inset-0 pointer-events-none z-0 hud-vignette" aria-hidden="true"></div>
+
+  <!-- Minimalist HUD Frame Telemetry Corners (Desktop subtle touch) -->
+  <div class="fixed bottom-4 left-6 z-10 hidden lg:flex items-center gap-2 text-[10px] font-mono tracking-widest uppercase text-cyan-700/60 dark:text-cyan-400/45 pointer-events-none select-none">
+    <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
+    <span>SYS.STATUS // OPTIMAL</span>
+  </div>
+  <div class="fixed bottom-4 right-6 z-10 hidden lg:block text-[10px] font-mono tracking-widest uppercase text-cyan-700/60 dark:text-cyan-400/45 pointer-events-none select-none">
+    <span>BLR • 12.97°N 77.59°E</span>
+  </div>
+
+  <!-- Minimalist Top Header -->
+  <header class="relative z-20 w-full px-6 sm:px-10 py-6 flex items-center justify-between">
+    <button type="button" data-route="home" class="route-btn group flex items-center gap-2.5 text-left focus:outline-none" aria-label="Go to home">
+      <div class="relative w-9 h-9 flex items-center justify-center">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" class="text-cyan-600 dark:text-cyan-400 opacity-85 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+          <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.2" opacity="0.35"/>
+          <text x="18" y="21.5" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600" fill="currentColor">NG</text>
+        </svg>
+      </div>
+    </button>
+
+    <nav class="flex items-center gap-4 sm:gap-6 text-[15px]" aria-label="Primary Navigation">
+      <button type="button" data-route="home" class="route-btn nav-link active">Me</button>
+      <button type="button" data-route="projects" class="route-btn nav-link">Projects</button>
+      <button type="button" data-route="benchmarks" class="route-btn nav-link">Benchmarks</button>
+      <button type="button" data-route="resume" class="route-btn nav-link">Resume</button>
+
+      <a href="https://github.com/nitish1327" target="_blank" rel="noopener noreferrer" class="nav-link inline-flex items-center" title="GitHub" aria-label="GitHub">
+        <i data-lucide="github" class="w-[18px] h-[18px]"></i>
+      </a>
+
+      <button id="themeToggle" type="button" class="nav-link inline-flex items-center cursor-pointer" title="Toggle Dark/Light HUD" aria-label="Toggle color theme">
+        <i data-lucide="sun" class="w-[18px] h-[18px] hidden dark:block"></i>
+        <i data-lucide="moon" class="w-[18px] h-[18px] block dark:hidden"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Narrow Editorial Container (antfu.me reading width over Iron Man HUD) -->
+  <main class="relative z-10 max-w-[68ch] mx-auto px-5 sm:px-8 pt-4 sm:pt-10 pb-24">
+    <div class="hud-glass hud-corner rounded-2xl px-6 sm:px-10 py-8 sm:py-11 shadow-2xl shadow-cyan-950/20">
+
+      <!-- VIEW 1: ME (HOME) -->
+      <section id="view-home" class="view-section slide-enter">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white mb-6">
+          Nitish G
+        </h1>
+
+        <div class="space-y-5 text-[15.5px] sm:text-[16px] leading-[1.78]">
+          <p>
+            Hey, I'm Nitish, a Computer Science undergraduate at
+            <span class="text-slate-950 dark:text-white font-medium">PES University, Bengaluru</span>
+            (Expected 2027), currently seeking software engineering internships and campus placement opportunities.
+          </p>
+
+          <p>
+            I build backend systems with
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Express.js</span>
+            <span class="tech-pill">MySQL</span>
+            and
+            <span class="tech-pill">FastAPI</span>,
+            focusing on clean REST API design, normalized relational schemas, and automated testing.
+          </p>
+
+          <p>
+            Most recently, I co-built
+            <button type="button" data-open-modal="leakwatch" class="open-modal-btn prose-link font-medium">LeakWatch</button>,
+            a local multimodal privacy middleware spanning NLP, computer vision, and speech that redacts sensitive PII before it reaches ChatGPT, Gemini, Claude, or social platforms—shipped as a
+            <span class="tech-pill">Manifest V3</span>
+            Chrome extension with a local Python daemon,
+            <span class="tech-pill">SHA-256</span>
+            audit logs, and 82 passing automated tests.
+          </p>
+
+          <p>
+            Before that, I built full-stack management platforms including a
+            <button type="button" data-open-modal="construction" class="open-modal-btn prose-link font-medium">Construction Management System</button>
+            (9 REST resource groups, role-based auth, P&amp;L reporting, and CSV exports) and a
+            <button type="button" data-open-modal="gym" class="open-modal-btn prose-link font-medium">Gym Management System</button>
+            (7 normalized MySQL entities, parameterized SQL, and modular MVC architecture).
+          </p>
+
+          <div class="w-14 h-px bg-cyan-500/35 my-9 mx-auto"></div>
+
+          <!-- Quick Selected Work List -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400/80">Selected Projects</h2>
+              <button type="button" data-route="projects" class="route-btn text-xs font-mono prose-link">View all →</button>
+            </div>
+
+            <div class="space-y-1.5 -mx-3">
+              <button type="button" data-open-modal="leakwatch" class="open-modal-btn w-full text-left px-3 py-3 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all flex items-start gap-3.5 group">
+                <i data-lucide="shield-check" class="w-5 h-5 mt-0.5 text-cyan-600/70 dark:text-cyan-400/70 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-medium text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">LeakWatch</span>
+                    <span class="text-xs font-mono text-slate-500 dark:text-cyan-200/50 shrink-0">Python • FastAPI • CV/NLP</span>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
+                    Local multimodal PII redaction middleware &amp; Chrome extension (~22 ms text, ~99.6% YuNet, 82 tests).
+                  </p>
+                </div>
+              </button>
+
+              <button type="button" data-open-modal="construction" class="open-modal-btn w-full text-left px-3 py-3 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all flex items-start gap-3.5 group">
+                <i data-lucide="hard-hat" class="w-5 h-5 mt-0.5 text-cyan-600/70 dark:text-cyan-400/70 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-medium text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">Construction Management System</span>
+                    <span class="text-xs font-mono text-slate-500 dark:text-cyan-200/50 shrink-0">Node.js • Express • MySQL</span>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
+                    Multi-project materials, labour, expense &amp; invoice tracker with 9 REST resource groups and RBAC.
+                  </p>
+                </div>
+              </button>
+
+              <button type="button" data-open-modal="gym" class="open-modal-btn w-full text-left px-3 py-3 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all flex items-start gap-3.5 group">
+                <i data-lucide="dumbbell" class="w-5 h-5 mt-0.5 text-cyan-600/70 dark:text-cyan-400/70 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-medium text-slate-950 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors">Gym Management System</span>
+                    <span class="text-xs font-mono text-slate-500 dark:text-cyan-200/50 shrink-0">Node.js • MVC • MySQL</span>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">
+                    Full CRUD REST APIs across 7 normalized entities with parameterized SQL and a statistics dashboard.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-14 h-px bg-cyan-500/35 my-9 mx-auto"></div>
+
+          <!-- Find me on -->
+          <div>
+            <p class="mb-3 text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400/80">Connect</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[15px]">
+              <a href="https://github.com/nitish1327" target="_blank" rel="noopener noreferrer" class="prose-link inline-flex items-center gap-1.5">
+                <i data-lucide="github" class="w-4 h-4 opacity-80"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="mailto:nitishgajula6@gmail.com" class="prose-link inline-flex items-center gap-1.5">
+                <i data-lucide="mail" class="w-4 h-4 opacity-80"></i>
+                <span>nitishgajula6@gmail.com</span>
+              </a>
+              <button id="homeCopyEmailBtn" type="button" class="prose-link inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5 opacity-80"></i>
+                <span>Copy email</span>
+              </button>
+              <button id="homeCopyPhoneBtn" type="button" class="prose-link inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="phone" class="w-3.5 h-3.5 opacity-80"></i>
+                <span>+91 8792590901</span>
+              </button>
+            </div>
+            <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              Based in Bengaluru, Karnataka. Always happy to chat about backend engineering, systems, or AI privacy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PROJECTS -->
+      <section id="view-projects" class="view-section hidden slide-enter">
+        <div class="mb-10">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">Projects</h1>
+          <p class="mt-2 italic text-slate-500 dark:text-slate-400 text-[15px]">Systems, privacy middleware, and full-stack applications I've built.</p>
+        </div>
+
+        <!-- Category 1: AI & Privacy -->
+        <div class="relative mb-12">
+          <div class="watermark-title -mb-5 sm:-mb-7 select-none">AI &amp; Privacy</div>
+          <div class="relative z-10 grid grid-cols-1 gap-2">
+            <div class="p-4 -mx-4 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all group">
+              <div class="flex items-start gap-4">
+                <i data-lucide="shield-check" class="w-7 h-7 mt-0.5 text-cyan-600/70 dark:text-cyan-400/75 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" data-open-modal="leakwatch" class="open-modal-btn text-lg font-medium text-slate-950 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-300 text-left transition-colors">
+                      LeakWatch: Multimodal Privacy Leak Detection Middleware
+                    </button>
+                    <div class="flex items-center gap-3 text-xs font-mono">
+                      <button type="button" data-open-modal="leakwatch" class="open-modal-btn prose-link">Case Study</button>
+                      <a href="https://github.com/nitish1327/Detection-and-Mitigation-ofMultimodal-Privacy-Leaks-in-AI-Systems-and-Social-Platforms" target="_blank" rel="noopener noreferrer" class="prose-link inline-flex items-center gap-1">
+                        <span>GitHub</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    Local zero-cloud middleware redacting PII in text, images, audio, and video before ChatGPT, Gemini, Claude, or social uploads. Owned the spaCy + regex text engine (Aadhaar, PAN, SSN, Luhn cards, emails, IPs, phones), Faker synthetic substitution, and browser DOM injection.
+                  </p>
+                  <div class="mt-3 flex flex-wrap gap-1.5 text-xs font-mono">
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">FastAPI</span>
+                    <span class="tech-pill">spaCy</span>
+                    <span class="tech-pill">OpenCV / YuNet</span>
+                    <span class="tech-pill">Whisper</span>
+                    <span class="tech-pill">EasyOCR</span>
+                    <span class="tech-pill">Manifest V3</span>
+                    <span class="tech-pill">pytest (82)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Full-Stack -->
+        <div class="relative">
+          <div class="watermark-title -mb-5 sm:-mb-7 select-none">Full-Stack</div>
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 -mx-4">
+            <div class="p-4 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all group flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <i data-lucide="hard-hat" class="w-6 h-6 mt-0.5 text-cyan-600/70 dark:text-cyan-400/75 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="min-w-0">
+                  <button type="button" data-open-modal="construction" class="open-modal-btn font-medium text-slate-950 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-300 text-left transition-colors">
+                    Construction Management System
+                  </button>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Full-stack tracker for materials, labour, expenses, and payments across projects. 9 REST resource groups, RBAC, P&amp;L reports, printable invoices, and CSV export.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pl-9 flex items-center gap-4 text-xs font-mono">
+                <button type="button" data-open-modal="construction" class="open-modal-btn prose-link">Details</button>
+                <a href="https://github.com/nitish1327/Construction_Management_System" target="_blank" rel="noopener noreferrer" class="prose-link inline-flex items-center gap-1">
+                  <span>GitHub</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/25 transition-all group flex flex-col justify-between">
+              <div class="flex items-start gap-3.5">
+                <i data-lucide="dumbbell" class="w-6 h-6 mt-0.5 text-cyan-600/70 dark:text-cyan-400/75 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors shrink-0"></i>
+                <div class="min-w-0">
+                  <button type="button" data-open-modal="gym" class="open-modal-btn font-medium text-slate-950 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-300 text-left transition-colors">
+                    Gym Management System
+                  </button>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Full CRUD REST APIs across 7 normalized MySQL entities with parameterized queries, modular MVC routing, modal forms, and a statistics dashboard.
+                  </p>
+                </div>
+              </div>
+              <div class="mt-4 pl-9 flex items-center gap-4 text-xs font-mono">
+                <button type="button" data-open-modal="gym" class="open-modal-btn prose-link">Details</button>
+                <a href="https://github.com/nitish1327/Gym-Management-System" target="_blank" rel="noopener noreferrer" class="prose-link inline-flex items-center gap-1">
+                  <span>GitHub</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: BENCHMARKS -->
+      <section id="view-benchmarks" class="view-section hidden slide-enter">
+        <div class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">Benchmarks</h1>
+          <p class="mt-2 italic text-slate-500 dark:text-slate-400 text-[15px]">Measured accuracy, CPU latency, and test coverage from LeakWatch.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 border-b border-cyan-500/20 mb-8 text-sm">
+          <button type="button" data-bench-tab="accuracy" class="bench-tab-btn pb-2.5 border-b-2 border-cyan-500 text-cyan-700 dark:text-cyan-300 font-medium transition-colors">Detection &amp; Leakage</button>
+          <button type="button" data-bench-tab="latency" class="bench-tab-btn pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">CPU Speed</button>
+          <button type="button" data-bench-tab="tests" class="bench-tab-btn pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">82 Test Suite</button>
+        </div>
+
+        <div id="benchmarkPanel" class="space-y-6"></div>
+      </section>
+
+      <!-- VIEW 4: RESUME -->
+      <section id="view-resume" class="view-section hidden slide-enter">
+        <div class="mb-10">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 dark:text-white">Resume</h1>
+          <p class="mt-2 italic text-slate-500 dark:text-slate-400 text-[15px]">Skills, academic background, and verified certifications.</p>
+        </div>
+
+        <div class="mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400/80">Technical Skills</h2>
+            <div class="flex flex-wrap gap-3 text-xs font-mono">
+              <button type="button" data-skill-filter="all" class="skill-filter-btn text-cyan-700 dark:text-cyan-300 underline underline-offset-4">All</button>
+              <button type="button" data-skill-filter="languages" class="skill-filter-btn text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300">Languages</button>
+              <button type="button" data-skill-filter="backend" class="skill-filter-btn text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300">Backend &amp; DB</button>
+              <button type="button" data-skill-filter="ai" class="skill-filter-btn text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300">AI / CV</button>
+              <button type="button" data-skill-filter="testing" class="skill-filter-btn text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300">Testing &amp; Core</button>
+            </div>
+          </div>
+
+          <div id="skillsList" class="space-y-4"></div>
+        </div>
+
+        <div class="w-14 h-px bg-cyan-500/35 my-10 mx-auto"></div>
+
+        <div class="mb-12">
+          <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400/80 mb-5">Education</h2>
+          <div class="space-y-4 text-[15px]">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span class="font-medium text-slate-950 dark:text-white">PES University, Bengaluru</span>
+                <span class="text-slate-500 dark:text-slate-400"> — B.Tech, Computer Science and Engineering</span>
+              </div>
+              <span class="text-xs font-mono text-cyan-700 dark:text-cyan-300/80 shrink-0">Expected 2027 • CGPA 7.09/10</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span class="font-medium text-slate-950 dark:text-white">National PU College</span>
+                <span class="text-slate-500 dark:text-slate-400"> — Grade 12</span>
+              </div>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">89.17%</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <span class="font-medium text-slate-950 dark:text-white">Deepayan School</span>
+                <span class="text-slate-500 dark:text-slate-400"> — Grade 10</span>
+              </div>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">95.87%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-14 h-px bg-cyan-500/35 my-10 mx-auto"></div>
+
+        <div>
+          <h2 class="text-xs font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400/80 mb-5">HackerRank Certifications</h2>
+          <div class="space-y-3 text-[15px]">
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+              <span class="text-xs font-mono text-slate-500 dark:text-cyan-300/70 w-24 shrink-0">Role</span>
+              <span class="text-slate-800 dark:text-slate-200">Software Engineer, Software Engineer Intern, Frontend Developer (React)</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+              <span class="text-xs font-mono text-slate-500 dark:text-cyan-300/70 w-24 shrink-0">Skill</span>
+              <span class="text-slate-800 dark:text-slate-200">SQL (Advanced), JavaScript (Intermediate), Problem Solving (Basic, Apr 2025)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-14 pt-5 border-t border-cyan-500/15 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>2026 © Nitish G</span>
+        <span class="font-mono">Bengaluru, IN</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Minimalist Case Study Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-xl max-h-[85vh] overflow-y-auto rounded-xl bg-white dark:bg-[#051020] border border-cyan-500/30 shadow-2xl shadow-cyan-950/50">
+      <div class="sticky top-0 flex items-center justify-between gap-4 px-6 py-4 bg-white/95 dark:bg-[#051020]/95 backdrop-blur border-b border-cyan-500/20">
+        <div>
+          <div id="modalTag" class="text-[11px] font-mono uppercase tracking-wider text-cyan-700 dark:text-cyan-400"></div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-semibold text-slate-950 dark:text-white mt-0.5"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="p-6 space-y-5 text-sm leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 text-xs font-mono font-semibold shadow-lg">
+      <span id="toastText">Copied</span>
+    </div>
+  </div>
+
+  <script>
+    const PROJECT_DETAILS = {
+      leakwatch: {
+        tag: 'Capstone • Multimodal Privacy Middleware',
+        title: 'LeakWatch: Multimodal Privacy Leak Detection',
+        repo: 'https://github.com/nitish1327/Detection-and-Mitigation-ofMultimodal-Privacy-Leaks-in-AI-Systems-and-Social-Platforms',
+        overview: 'Co-built local privacy middleware that redacts personal data in text, images, audio, and video before it reaches ChatGPT, Gemini, Claude, or social platforms. Shipped as a Manifest V3 Chrome extension backed by a local FastAPI daemon and SHA-256 audit logs.',
+        highlights: [
+          'Owned the text engine: spaCy NER and regex for Aadhaar, PAN, SSN, Luhn-checked card numbers, emails, IPs, and phones, with POS-tag filtering and blocklist/allowlist controls to cut false positives.',
+          'Synthetic substitution & DOM injection: Replaced redaction tags with realistic Faker identities and built the DOM injection inserting sanitized prompts into ChatGPT, Gemini, and Claude.',
+          'Multimodal team pipelines & fail-closed guards: Whisper timestamps drive tone masking of spoken PII, OCR boxes on ID cards are inpainted, and FFmpeg preserves audio. Corrupt media fails closed (HTTP 422); path traversal is rejected (HTTP 400).'
+        ],
+        metrics: [
+          { label: 'YuNet Face Detection', value: '~99.6% (vs ~65% Haar)' },
+          { label: 'ID Video Leakage', value: '0 / 490 frames (vs 50.6%)' },
+          { label: 'Latency', value: '~22 ms text • ~227 ms 1080p' },
+          { label: 'Video & Tests', value: '22.4 FPS (0 ms drift) • 82 tests' }
+        ],
+        stack: ['Python', 'FastAPI', 'OpenCV', 'ONNX (YuNet)', 'spaCy', 'Whisper', 'EasyOCR', 'PyTorch', 'FFmpeg', 'Faker', 'Manifest V3', 'pytest']
+      },
+      construction: {
+        tag: 'Full-Stack • Node.js, Express & MySQL',
+        title: 'Construction Management System',
+        repo: 'https://github.com/nitish1327/Construction_Management_System',
+        overview: 'Full-stack web application tracking materials, labour, expenses, and payments across multiple construction projects.',
+        highlights: [
+          'Designed a REST API with 9 resource groups, role-based authentication, and task assignment.',
+          'Built profit/loss reporting, weekly summaries, printable invoices, and CSV export.'
+        ],
+        metrics: [
+          { label: 'REST Surface', value: '9 resource groups' },
+          { label: 'Auth', value: 'Role-based access control' },
+          { label: 'Reporting', value: 'P&L, Weekly, Invoices, CSV' }
+        ],
+        stack: ['Node.js', 'Express.js', 'MySQL', 'REST API', 'RBAC', 'CSV Export']
+      },
+      gym: {
+        tag: 'Full-Stack MVC • Node.js, Express & MySQL',
+        title: 'Gym Management System',
+        repo: 'https://github.com/nitish1327/Gym-Management-System',
+        overview: 'Full-stack gym operations platform built on a normalized relational schema with modular MVC architecture.',
+        highlights: [
+          'Designed full CRUD REST APIs across 7 entities on a normalized MySQL database with parameterized queries.',
+          'Connected a responsive frontend with a statistics dashboard and modal forms; organized code using modular routing and MVC.'
+        ],
+        metrics: [
+          { label: 'Schema', value: '7 normalized MySQL entities' },
+          { label: 'Security', value: 'Parameterized SQL queries' },
+          { label: 'Architecture', value: 'Modular routing & MVC' }
+        ],
+        stack: ['Node.js', 'Express.js', 'MySQL', 'mysql2', 'MVC', 'REST API']
+      }
+    };
+
+    const BENCHMARK_VIEWS = {
+      accuracy: [
+        { label: 'YuNet ONNX Face Detection (LeakWatch)', value: '~99.6%', pct: 99.6, note: 'Measured on test media' },
+        { label: 'Legacy Haar Cascade (Baseline)', value: '~65.0%', pct: 65, note: 'Same test media comparison' },
+        { label: 'Card-Relative ID Tracking (Safe Frames)', value: '100% (0 / 490 leaked)', pct: 100, note: 'Zero ID-video frames leaked' },
+        { label: 'Template Tracking (Safe Frames)', value: '49.4% (248 / 490 leaked)', pct: 49.4, note: '50.6% frames leaked under motion' }
+      ],
+      latency: [
+        { label: 'Text Redaction Pipeline', value: '~22 ms / request', pct: 20, note: 'spaCy NER + regex + Faker on CPU' },
+        { label: '1080p Image Sanitization', value: '~227 ms / image', pct: 52, note: 'YuNet + EasyOCR + Telea inpainting' },
+        { label: 'Video Processing on CPU', value: '22.4 FPS', pct: 86, note: 'Face clustering + optical flow' },
+        { label: 'Audio-Video Sync Drift', value: '0 ms drift', pct: 100, note: 'FFmpeg audio preservation' }
+      ],
+      tests: [
+        { label: 'Chrome Extension Tests', value: '39 passing', pct: 47.6, note: 'Manifest V3 & DOM injection' },
+        { label: 'Unit Tests', value: '22 passing', pct: 26.8, note: 'NER, regex, Luhn, allow/blocklists' },
+        { label: 'Integration Tests', value: '12 passing', pct: 14.6, note: 'End-to-end multimodal pipelines' },
+        { label: 'API Contract & Security Tests', value: '9 passing', pct: 11.0, note: 'HTTP 422 corrupt media & HTTP 400 path traversal' }
+      ]
+    };
+
+    const SKILL_GROUPS = [
+      { id: 'languages', label: 'Languages', items: ['Python', 'Java', 'JavaScript', 'SQL', 'HTML', 'CSS', 'React'] },
+      { id: 'backend', label: 'Backend & APIs', items: ['Node.js', 'Express.js', 'FastAPI', 'REST API design', 'MVC architecture', 'Role-based authentication'] },
+      { id: 'backend', label: 'Database', items: ['MySQL', 'mysql2', 'Relational schema design', 'Normalization', 'Parameterized queries'] },
+      { id: 'ai', label: 'AI / Vision', items: ['OpenCV', 'ONNX (YuNet)', 'spaCy (NER)', 'OpenAI Whisper', 'EasyOCR', 'PyTorch', 'FFmpeg', 'Regex', 'Faker'] },
+      { id: 'testing', label: 'Testing & Tools', items: ['pytest', 'Unit / Integration / API testing', 'Git', 'GitHub', 'Chrome Extensions (Manifest V3)', 'DOM integration', 'SHA-256 audit logging'] },
+      { id: 'testing', label: 'Core Concepts', items: ['Object-Oriented Programming', 'DBMS', 'Data Privacy & PII Redaction'] }
+    ];
+
+    // Theme
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('nitish_jarvis_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('nitish_jarvis_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // Iron Man / J.A.R.V.I.S. Holographic HUD Background Canvas
+    let hudRaf = null;
+    function startJarvisHud() {
+      const canvas = document.getElementById('jarvisCanvas');
+      if (!canvas) return;
+      if (hudRaf) cancelAnimationFrame(hudRaf);
+
+      const ctx = canvas.getContext('2d');
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+
+      // Generate Fibonacci sphere points for the holographic AI core globe
+      const globePoints = [];
+      const numPoints = 110;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < numPoints; i++) {
+        const y = 1 - (i / (numPoints - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i;
+        globePoints.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r });
+      }
+
+      // Floating peripheral telemetry nodes
+      const nodes = [];
+      for (let i = 0; i < 28; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          r: Math.random() * 1.8 + 0.8
+        });
+      }
+
+      let t = 0;
+
+      function draw() {
+        t += 0.0045;
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.clearRect(0, 0, w, h);
+
+        const primary = isDark ? '34, 211, 238' : '2, 132, 199';
+        const secondary = isDark ? '56, 189, 248' : '14, 116, 144';
+
+        // 1. Subtle tactical HUD grid
+        const gridSize = 56;
+        ctx.strokeStyle = `rgba(${primary}, ${isDark ? 0.045 : 0.055})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += gridSize) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+        }
+        for (let y = 0; y <= h; y += gridSize) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+        }
+        ctx.stroke();
+
+        // 2. Center-top / right-offset Holographic AI Core Globe + Arc Reactor Rings
+        const cx = w > 1024 ? w * 0.5 : w * 0.5;
+        const cy = h * 0.44;
+        const radius = Math.min(w, h) * 0.34;
+
+        // Concentric Arc Reactor dashed rings
+        const ringSpecs = [
+          { r: radius * 1.08, dash: [14, 10], speed: 0.4, alpha: isDark ? 0.22 : 0.16, lw: 1.2 },
+          { r: radius * 1.22, dash: [4, 8], speed: -0.28, alpha: isDark ? 0.18 : 0.13, lw: 1 },
+          { r: radius * 1.38, dash: [38, 18, 6, 18], speed: 0.18, alpha: isDark ? 0.14 : 0.1, lw: 1.5 }
+        ];
+
+        ringSpecs.forEach((ring) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * ring.speed);
+          ctx.beginPath();
+          ctx.setLineDash(ring.dash);
+          ctx.arc(0, 0, ring.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${primary}, ${ring.alpha})`;
+          ctx.lineWidth = ring.lw;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Precision degree tick marks around outer HUD ring
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-t * 0.12);
+        const tickR = radius * 1.29;
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const major = i % 6 === 0;
+          const len = major ? 9 : 4;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * tickR, Math.sin(a) * tickR);
+          ctx.lineTo(Math.cos(a) * (tickR + len), Math.sin(a) * (tickR + len));
+          ctx.strokeStyle = `rgba(${primary}, ${major ? (isDark ? 0.34 : 0.24) : (isDark ? 0.14 : 0.1)})`;
+          ctx.lineWidth = major ? 1.4 : 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Tilted orbital ellipses (like JARVIS core orbits)
+        for (let o = 0; o < 2; o++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(o === 0 ? -0.22 : 0.28);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * (1.46 + o * 0.14), radius * (0.34 + o * 0.08), 0, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${secondary}, ${isDark ? 0.18 : 0.12})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Orbiting telemetry dot
+          const orbAngle = t * (o === 0 ? 1.1 : -0.85) + o * 2.1;
+          const ox = Math.cos(orbAngle) * radius * (1.46 + o * 0.14);
+          const oy = Math.sin(orbAngle) * radius * (0.34 + o * 0.08);
+          ctx.beginPath();
+          ctx.arc(ox, oy, 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${primary}, ${isDark ? 0.8 : 0.55})`;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 3D Projected Wireframe Neural Globe
+        const cosY = Math.cos(t * 0.7);
+        const sinY = Math.sin(t * 0.7);
+        const cosX = Math.cos(0.32);
+        const sinX = Math.sin(0.32);
+
+        const projected = globePoints.map((p) => {
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.z * cosY + p.x * sinY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = z1 * cosX + p.y * sinX;
+          return {
+            sx: cx + x1 * radius,
+            sy: cy + y2 * radius,
+            z: z2
+          };
+        });
+
+        // Connect nearby sphere points for JARVIS neural mesh
+        const maxDist = radius * 0.44;
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          if (a.z < -0.35) continue;
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            if (b.z < -0.35) continue;
+            const dx = a.sx - b.sx;
+            const dy = a.sy - b.sy;
+            const d = Math.hypot(dx, dy);
+            if (d < maxDist) {
+              const depthFade = ((a.z + b.z) * 0.5 + 1) * 0.5;
+              const alpha = (1 - d / maxDist) * depthFade * (isDark ? 0.24 : 0.16);
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.strokeStyle = `rgba(${primary}, ${alpha.toFixed(3)})`;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw sphere vertices
+        projected.forEach((p) => {
+          const depth = (p.z + 1) * 0.5;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 1.1 + depth * 1.3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${primary}, ${(depth * (isDark ? 0.55 : 0.35)).toFixed(3)})`;
+          ctx.fill();
+        });
+
+        // 4. Subtle peripheral HUD radar accents on left & right edges (wide screens)
+        if (w > 980) {
+          const sideY = h * 0.5;
+          [74, w - 74].forEach((sx, idx) => {
+            ctx.save();
+            ctx.translate(sx, sideY);
+            ctx.rotate(t * (idx === 0 ? 0.5 : -0.5));
+            ctx.beginPath();
+            ctx.setLineDash([8, 6]);
+            ctx.arc(0, 0, 34, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(${primary}, ${isDark ? 0.22 : 0.15})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.arc(0, 0, 22, 0, Math.PI * 1.3);
+            ctx.strokeStyle = `rgba(${secondary}, ${isDark ? 0.3 : 0.2})`;
+            ctx.stroke();
+            ctx.restore();
+          });
+        }
+
+        // 5. Floating ambient telemetry particles
+        nodes.forEach((n) => {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0) n.x = w;
+          if (n.x > w) n.x = 0;
+          if (n.y < 0) n.y = h;
+          if (n.y > h) n.y = 0;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${primary}, ${isDark ? 0.28 : 0.18})`;
+          ctx.fill();
+        });
+
+        hudRaf = requestAnimationFrame(draw);
+      }
+
+      draw();
+
+      window.addEventListener('resize', resize);
+    }
+
+    // Route switching
+    function setRoute(route) {
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById('view-' + route) || document.getElementById('view-home');
+      target.classList.remove('hidden');
+
+      document.querySelectorAll('.route-btn.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-route') === route);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Benchmarks rendering
+    function renderBenchmarks(tabKey) {
+      const items = BENCHMARK_VIEWS[tabKey] || BENCHMARK_VIEWS.accuracy;
+      const panel = document.getElementById('benchmarkPanel');
+      if (!panel) return;
+
+      panel.innerHTML = items.map(item => `
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+            <span class="text-[15px] font-medium text-slate-950 dark:text-white">${item.label}</span>
+            <span class="text-sm font-mono text-cyan-700 dark:text-cyan-300">${item.value}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-cyan-950/80 overflow-hidden">
+            <div class="bar-fill h-full rounded-full bg-cyan-600 dark:bg-cyan-400" style="width: ${item.pct}%"></div>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.note}</div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.bench-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-bench-tab') === tabKey;
+        btn.className = active
+          ? 'bench-tab-btn pb-2.5 border-b-2 border-cyan-500 text-cyan-700 dark:text-cyan-300 font-medium transition-colors'
+          : 'bench-tab-btn pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors';
+      });
+    }
+
+    // Skills rendering
+    function renderSkills(filterKey) {
+      const container = document.getElementById('skillsList');
+      if (!container) return;
+
+      const list = filterKey === 'all' ? SKILL_GROUPS : SKILL_GROUPS.filter(g => g.id === filterKey);
+      container.innerHTML = list.map(group => `
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+          <div class="text-xs font-mono text-cyan-700/80 dark:text-cyan-300/75 sm:w-28 shrink-0">${group.label}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${group.items.map(s => `<span class="tech-pill text-xs">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-skill-filter') === filterKey;
+        btn.className = active
+          ? 'skill-filter-btn text-cyan-700 dark:text-cyan-300 underline underline-offset-4'
+          : 'skill-filter-btn text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300';
+      });
+    }
+
+    // Modal
+    function openProjectModal(id) {
+      const p = PROJECT_DETAILS[id];
+      if (!p) return;
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-slate-700 dark:text-slate-300">${p.overview}</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${p.metrics.map(m => `
+            <div class="p-3 rounded-lg bg-slate-100/80 dark:bg-cyan-950/40 border border-cyan-500/20">
+              <div class="text-[11px] font-mono text-slate-500 dark:text-cyan-300/70">${m.label}</div>
+              <div class="text-xs font-mono font-medium text-slate-950 dark:text-white mt-0.5">${m.value}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <ul class="space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-4">
+          ${p.highlights.map(h => `<li>${h}</li>`).join('')}
+        </ul>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${p.stack.map(t => `<span class="tech-pill text-xs font-mono">${t}</span>`).join('')}
+        </div>
+
+        <div class="pt-4 border-t border-cyan-500/20 flex justify-end">
+          <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="prose-link inline-flex items-center gap-1.5 text-sm font-medium">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>View source on GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `;
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label + ' copied')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label + ' copied');
+      } catch (e) {
+        showToast(text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderBenchmarks('accuracy');
+      renderSkills('all');
+      if (window.lucide) window.lucide.createIcons();
+      startJarvisHud();
+
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route')));
+      });
+
+      document.querySelectorAll('.bench-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderBenchmarks(btn.getAttribute('data-bench-tab')));
+      });
+
+      document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderSkills(btn.getAttribute('data-skill-filter')));
+      });
+
+      document.querySelectorAll('.open-modal-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-open-modal')));
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeProjectModal);
+      document.getElementById('projectModal').addEventListener('click', (e) => {
+        if (e.target.id === 'projectModal') closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      document.getElementById('homeCopyEmailBtn').addEventListener('click', () => copyText('nitishgajula6@gmail.com', 'Email'));
+      document.getElementById('homeCopyPhoneBtn').addEventListener('click', () => copyText('+91 8792590901', 'Phone'));
+    });
+  </script>
+</body>
+</html>
